@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Wishes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: #fff;
+  padding-bottom: 70px; /* space for ad */
+}
+
+/* Snowfall */
+.snow {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(110vh); }
+}
+
+/* Card */
+.container {
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  box-shadow: 0 0 40px rgba(0,255,255,0.3);
+  z-index: 5;
+}
+
+h1 {
+  font-size: 1.7rem;
+  background: linear-gradient(90deg, #ffea00, #00ffe7, #ff00cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #00ffe7; }
+  to { text-shadow: 0 0 25px #ffea00; }
+}
+
+p {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+input {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 30px;
+  border: 2px solid #00ffe7;
+  background: transparent;
+  color: #00ffe7;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00ffe7;
+  color: #000;
+}
+
+.message {
+  margin-top: 18px;
+  font-size: 1.1rem;
+}
+
+.whatsapp {
+  background: #25D366;
+  border: none;
+  color: white;
+}
+
+/* 🔥 Bottom Fixed Ad */
+.ad-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 50px;
+  z-index: 9999; /* TOP MOST */
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎉 Happy New Year 🎉</h1>
+  <p>May this New Year bring happiness, success & peace ✨</p>
+
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <button onclick="generateWish()">Generate New Year Wish</button>
+
+  <div id="wish" class="message"></div>
+
+  <button id="shareBtn" class="whatsapp" style="display:none;" onclick="shareWhatsApp()">
+    📲 Share on WhatsApp
+  </button>
+</div>
+
+<!-- 🔽 AD CONTAINER -->
+<div class="ad-bottom">
+<script>
+  atOptions = {
+    'key' : 'dc3bb858519fd5c0f2aaf8831376979d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/dc3bb858519fd5c0f2aaf8831376979d/invoke.js"></script>
+</div>
+
+<script>
+/* Snow */
+for (let i = 0; i < 40; i++) {
+  let snow = document.createElement("div");
+  snow.className = "snow";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+  snow.style.opacity = Math.random();
+  snow.style.width = snow.style.height = (Math.random() * 6 + 4) + "px";
+  document.body.appendChild(snow);
+}
+
+/* Wish */
+function generateWish() {
+  const name = document.getElementById("name").value.trim();
+  if (!name) return alert("Please enter your name");
+
+  document.getElementById("wish").innerText =
+    `🎆 Happy New Year from ${name}! ✨ Wishing you joy & success 🎉`;
+
+  document.getElementById("shareBtn").style.display = "block";
+}
+
+/* WhatsApp */
+function shareWhatsApp() {
+  const text = document.getElementById("wish").innerText +
+    "\n\n👉 " + window.location.href;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+</script>
+
+</body>
+</html>
